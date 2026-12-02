@@ -81,7 +81,7 @@ There are several key NIH Brain Initiative data standards that are relevant for 
 * File organization based on a consistent directory structure over existing data file standards (NIFTI, NWB, etc), and basic data formats (JSON, TSV)
 * Simple file naming conventions that encode key metadata
 * JSON-based metadata files that accompany data files
-* Support for multiple imaging modalities (MRI, MEG, EEG, iEEG, PET, etc.)
+* Support for multiple modalities (MRI, MEG, EEG, iEEG, PET, microscopy, motion, EMG, eye tracking, etc.)
 * Standardized description of task events and behavioral data
 * Validator tools to ensure compliance with the BIDS and incorporated (e.g. HED) standards
 
@@ -156,7 +156,7 @@ For MRI or other BIDS-compliant modalities, any organizational layout that passe
 
 **Future:**
 
-* [BEP032](https://github.com/bids-standard/bids-specification/pull/1705) introduces BIDS support for microephys, which allowed richer metadata customization for ecephys, icephys, and associated behavioral events data
+* [BEP032](https://bids.neuroimaging.io/extensions/beps/bep_032.html) proposes BIDS support for microelectrode electrophysiology, which would allow richer metadata for ecephys, icephys, and associated behavioral events data. It is not yet part of a BIDS release (draft: [bids-specification/pull/2307](https://github.com/bids-standard/bids-specification/pull/2307)).
 
 ## Recommendations for BBQS data
 
@@ -172,16 +172,16 @@ Here are further recommendations for various types of behavioral data:
   * NWB: Store raw videos in standard formats (.mp4, .avi, . WMV, .mov, .flv, and .mkv) with links from NWB files.
   * Psych-DS: Store raw video in standard formats (.mp4, .avi, . WMV, .mov, .flv, .mkv etc.) in the ‘data/raw’ subfolder (automatically ignored from validation), OR add locations containing video and other non-CSV files to the .psychds-ignore file
   * BIDS:
-    * for video stimuli - already basic support, [BEP044](https://bids.neuroimaging.io/extensions/beps/bep_044.html) aims to improve
-    * for video of behaving subjects - see [bids-specification/issues/1771](https://github.com/bids-standard/bids-specification/issues/1771) for an intent for BEP and provided examples “in the wild”
+    * for video stimuli - already basic support; [BEP044: Stimuli](https://bids.neuroimaging.io/extensions/beps/bep_044.html) completed BIDS [community review](https://github.com/bids-standard/bids-specification/issues/2568) in November 2026 but is not yet part of a BIDS release
+    * for video of behaving subjects - [BEP047: Audio/video recordings for behavioral experiments](https://bids.neuroimaging.io/extensions/beps/bep_047.html) proposes audio, video, and image recordings in the `beh/` directory; same status as BEP044 above
 * **Motion Capture Systems**:
   * NWB: Store motion capture data using appropriate [SpatialSeries](https://pynwb.readthedocs.io/en/latest/tutorials/domain/plot_behavior.html#sphx-glr-tutorials-domain-plot-behavior-py) objects or [https://github.com/rly/ndx-pose](https://github.com/rly/ndx-pose)
   * BIDS: Store motion capture data via [BIDS: Motion recording data](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/motion.html).
   * Psych-DS: Store original tables as exported from the device or recording system in the ‘data/raw’ subfolder. Add versions to the data folder that comply with Psych-DS standard (file naming pattern, standardized CSV format) and include complete variable definitions in the dataset_description.json metadata file.
 * **Eye Tracking**:
   * NWB: Store eye tracking data using [SpatialSeries](https://pynwb.readthedocs.io/en/latest/tutorials/domain/plot_behavior.html#sphx-glr-tutorials-domain-plot-behavior-py) for position data.
-  * BIDS: [BEP020: Eye tracking](https://bids.neuroimaging.io/extensions/beps/bep_020.html%20)
-  * Psych-DS: xyz
+  * BIDS: Store as [eye-tracking physiological recordings](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html#eye-tracking) (BEP020, part of BIDS since version 1.11.0).
+  * Psych-DS: TODO - How to store?
 * **Wearable Sensors**:
   * NWB: Store time series data from wearable sensors using appropriate TimeSeries objects.
   * BIDS: Store wearable sensor data as [physiological recordings](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html) with appropriate metadata.
@@ -191,10 +191,10 @@ Here are further recommendations for various types of behavioral data:
   * BIDS: TODO - Is this supported? May be [BIDS: Motion](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/motion.html), see [bids-specification/issues/2139](https://github.com/bids-standard/bids-specification/issues/2139)
 * **Acoustic Recording**:
   * NWB: Store audio data using TimeSeries objects with appropriate rate and unit metadata.
-  * BIDS: TODO - Is this supported? Similar to video recordings (see above)
+  * BIDS: Proposed in [BEP047](https://bids.neuroimaging.io/extensions/beps/bep_047.html), which would add audio recordings of behaving subjects to the `beh/` directory (not yet part of a BIDS release; see Video Recording above).
 * **Electromyography (EMG)**:
-  * TODO - How to store?
-  * Comment: [BIDS: BEP042](https://bids-website.readthedocs.io/en/latest/extensions/beps/bep_042.html) is working on support of surface EMG
+  * NWB: TODO - How to store?
+  * BIDS: Store following the BIDS specification for [electromyography](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/electromyography.html) (BEP042, part of BIDS since version 1.11.0).
 * **Force Plates**:
   * TODO - How to store?
 * **Virtual Reality (VR) Systems**:
@@ -219,10 +219,10 @@ Here are further recommendations for various types of behavioral data:
 
 * **Time series recordings of spatial positions** (e.g., eye or pupil tracking, subject position over time):
   * NWB: Store using appropriate [SpatialSeries](https://pynwb.readthedocs.io/en/latest/tutorials/domain/plot_behavior.html#) objects.
-  * BIDS: TODO - How to store?
+  * BIDS: Store eye and pupil tracking as [eye-tracking physiological recordings](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html#eye-tracking). Other positions: TODO - How to store?
 * **Video recordings for free-form behavior**:
   * NWB: Store raw videos in standard formats (e.g., MP4, AVI) that can be linked to from NWB as an [ImageSeries](https://pynwb.readthedocs.io/en/latest/tutorials/domain/images.html#external-files).
-  * BIDS: TODO - How to store?
+  * BIDS: Proposed in [BEP047](https://bids.neuroimaging.io/extensions/beps/bep_047.html) (not yet part of a BIDS release; see Video Recording above).
 * **Motion tracking data** derived from video recordings (e.g., using DeepLabCut):
   * NWB: Store using the [ndx-pose extension](https://github.com/rly/ndx-pose).
   * BIDS: Store motion capture data via [motion recording data](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/motion.html).
@@ -234,13 +234,13 @@ Here are further recommendations for various types of behavioral data:
   * TODO - How to store?
 * **Eye Movements data** (saccades, fixations):
   * NWB: Store as [SpatialSeries for EyeTracking](https://pynwb.readthedocs.io/en/latest/tutorials/domain/plot_behavior.html#eyetracking-storing-continuous-eye-tracking-data-of-gaze-direction)
-  * BIDS: TODO - How to store?
+  * BIDS: Store gaze as [eye-tracking physiological recordings](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html#eye-tracking), and saccades, fixations, and blinks in the accompanying [physiological events](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html#physiology-events) file.
   * PsychDS: TODO - How to store?
 * **Facial Expressions data**:
   * TODO - How to store?
 * **Vocalizations and Speech data**:
   * NWB: Store audio data using TimeSeries objects with appropriate rate and unit metadata and annotate via TimeIntervals (e.g., to describe different parts of speech)
-  * BIDS: TODO - How to store?
+  * BIDS: Raw audio as proposed in [BEP047](https://bids.neuroimaging.io/extensions/beps/bep_047.html) (see Acoustic Recording above); annotations: TODO - How to store?
   * PsychDS: TODO - How to store?
 * **Experiments involving structured behavioral tasks**:
   * NWB: Store using the [ndx-structured-behavior extension](https://github.com/rly/ndx-structured-behavior).
@@ -370,7 +370,7 @@ NWB supports a variety of options for integrating custom metadata and new data t
   * Cell Type Ontology for cell types: [https://obofoundry.org/ontology/cl.html](https://obofoundry.org/ontology/cl.html)
 
 * **Combining multiple standards** may be necessary for complex experiments that involve multiple data modalities. For example, a study that includes both neuroimaging and electrophysiology data may use BIDS for the neuroimaging data and NWB for the electrophysiology data, with appropriate links between the two.
-  * There are also some ongoing efforts to support integration of BIDS and NWB, e.g., [BEP32](https://bids.neuroimaging.io/extensions/beps/bep_032.html), which supports storing mircoelectrode electrophysiology data in NWB files as part of BIDS.
+  * There are also some ongoing efforts to support integration of BIDS and NWB. BIDS already allows NWB files for iEEG, and [BEP032](https://bids.neuroimaging.io/extensions/beps/bep_032.html) (not yet part of a BIDS release) would allow microelectrode electrophysiology data in NWB files as part of BIDS.
 
 * **Data validation** is recommended to ensure compliance with the chosen standard. Most standards provide validation tools that can be used to check if a dataset conforms to the standard.
   * BIDS Validator: [https://bids-standard.github.io/bids-validator/](https://bids-standard.github.io/bids-validator/)
