@@ -120,3 +120,13 @@ The figure is also used in the BBQS standards paper
 ([brain-bbqs/standards_paper](https://github.com/brain-bbqs/standards_paper)), which includes
 this repository as a Git submodule.
 
+## Licensing
+
+The documents in `content/` (including figures) and this README are licensed under
+[CC-BY-4.0](LICENSES/CC-BY-4.0.txt); the scripts and CI configuration are licensed under
+[MIT](LICENSES/MIT.txt).
+
+This repository follows the [REUSE specification](https://reuse.software/): the full
+license texts are in `LICENSES/`, and `REUSE.toml` declares which license applies to
+which files, so new files need no per-file license header. CI checks compliance on every
+pull request; to check locally, run `uvx reuse lint` (or `pip install reuse && reuse lint`).
